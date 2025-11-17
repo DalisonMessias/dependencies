@@ -1,0 +1,89 @@
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    overflow: hidden;
+    user-select: none;
+}
+
+#notification-area {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 250px;
+    max-width: 350px;
+    opacity: 0;
+    transform: translateX(100%);
+    animation: slideIn 0.5s forwards, fadeOut 0.5s 4.5s forwards;
+    z-index: 1001;
+    font-family: 'Roboto', sans-serif;
+}
+
+.notification.vermelho {
+    background-color: #D50000; /* Error color */
+}
+
+.notification.verde {
+    background-color: #1B5E20; /* Success color */
+}
+
+.notification.amarelo {
+    background-color: #FFD600; /* Warning color */
+    color: #333; /* Darker text for warning */
+}
+
+.notification i {
+	margin: 10px;
+    font-size: 15px;
+}
+
+.notification-image {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.notification-content {
+    flex-grow: 1;
+}
+
+.notification-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.notification-message {
+    font-size: 14px;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
